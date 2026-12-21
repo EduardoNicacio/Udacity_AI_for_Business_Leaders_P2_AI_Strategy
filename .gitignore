@@ -1,0 +1,8 @@
+# Project specifics
+.opencode/
+
+# Virtual Environments
+.venv/
+venv/
+.env/
+env/

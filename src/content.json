@@ -1,0 +1,877 @@
+{
+  "meta": {
+    "company": "Meridian Harbor Insurance",
+    "fictitious_label": "fictitious company (course exercise)",
+    "presenter": "Eduardo Claudio Nicacio",
+    "role": "Head of Generative AI",
+    "date_label": "Prepared for the CEO | December 2026",
+    "template": "aibl-c2-project-presentation-template.pptx",
+    "pptx_out": "deliverables/Eduardo_Nicacio_GAIBL_Project.pptx",
+    "zip_out": "deliverables/Eduardo_Nicacio_GAIBL_Project.zip",
+    "font_min_pt": {
+      "body": 11,
+      "table": 9,
+      "footnote": 9
+    },
+    "max_chars": {
+      "detail_bullet": 95,
+      "new_slide_bullet": 140,
+      "exec_line": 58,
+      "roadmap_justification": 150,
+      "caption_sentence": 60,
+      "step_purpose": 60
+    },
+    "max_lines": {
+      "detail_body": 20,
+      "new_slide_body": 19
+    },
+    "section_headings_detail": [
+      "What Generative AI would do",
+      "How the value chain would change",
+      "Responsible implementation risks, challenges, and mitigations",
+      "Metrics to measure success or failure"
+    ]
+  },
+  "value_chain": [
+    {
+      "step": 1,
+      "box_id": 82,
+      "act_id": 84,
+      "name": "Step 1 - Product & Pricing",
+      "purpose": "Design products, set rates and file forms with regulators",
+      "activities": [
+        "Rate filings",
+        "Product design",
+        "Actuarial analysis"
+      ]
+    },
+    {
+      "step": 2,
+      "box_id": 81,
+      "act_id": 85,
+      "name": "Step 2 - Marketing & Distribution",
+      "purpose": "Reach agents, brokers and buyers; support quoting",
+      "activities": [
+        "Broker campaigns",
+        "Quote requests",
+        "Ad content"
+      ]
+    },
+    {
+      "step": 3,
+      "box_id": 80,
+      "act_id": 86,
+      "name": "Step 3 - Underwriting & Issuance",
+      "purpose": "Review submissions, decide risk, issue policies",
+      "activities": [
+        "Submission review",
+        "Risk selection",
+        "Policy documents"
+      ]
+    },
+    {
+      "step": 4,
+      "box_id": 79,
+      "act_id": 87,
+      "name": "Step 4 - Policy Servicing",
+      "purpose": "Endorsements, billing, renewals and customer questions",
+      "activities": [
+        "Policy changes",
+        "Renewals",
+        "Billing questions"
+      ]
+    },
+    {
+      "step": 5,
+      "box_id": 78,
+      "act_id": 88,
+      "name": "Step 5 - Claims",
+      "purpose": "Receive, investigate and settle claims; recoveries",
+      "activities": [
+        "First notice of loss",
+        "Adjusting",
+        "Settlement letters"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "P1",
+      "order": 1,
+      "name": "Service Knowledge Assistant",
+      "step": 4,
+      "slide_index": 6,
+      "body_id": 107,
+      "title_id": 106,
+      "step_box_id": 108,
+      "title": "Generative AI Opportunity: P1 Knowledge Assistant",
+      "step_box": [
+        "Step 4 - Policy Servicing",
+        "Endorsements, billing, renewals and customer questions"
+      ],
+      "what": [
+        "Answers staff questions from policy forms and procedures, with citations",
+        "Retrieval over approved documents only; every answer shows its source",
+        "Drafts summaries and first replies that a human reviews"
+      ],
+      "chain": [
+        "Step 4 staff find answers in seconds instead of searching shared drives",
+        "New hires reach expert answers; retiring experts keep their knowledge",
+        "Policy servicing moves from document hunting to exception handling"
+      ],
+      "risks": [
+        "Invented answers → citations required; no source, no answer",
+        "Staff pastes personal data → DLP, redaction, no training on our data",
+        "Over-reliance → humans keep the decision; usage and quality reviewed monthly"
+      ],
+      "metrics": [
+        "Answer time: baseline 12 min → target 8 min; kill if above 10 min at day 100 (illustrative)",
+        "Grounded-answer rate: baseline none → target 70%; kill below 60% on eval set (illustrative)",
+        "Weekly adoption: baseline 0% → target 60% of 400 staff; kill below 30% (illustrative)"
+      ]
+    },
+    {
+      "id": "P2",
+      "order": 2,
+      "name": "Underwriting Submission Intake",
+      "step": 3,
+      "slide_index": 7,
+      "body_id": 114,
+      "title_id": 113,
+      "step_box_id": 115,
+      "title": "Generative AI Opportunity: P2 Submission Intake",
+      "step_box": [
+        "Step 3 - Underwriting & Issuance",
+        "Review submissions, decide risk, issue policies"
+      ],
+      "what": [
+        "Extracts and summarizes broker emails and PDFs into a structured intake record",
+        "Flags missing or inconsistent data against our submission checklist",
+        "Routes by urgency to an underwriter, who makes the risk decision"
+      ],
+      "chain": [
+        "Underwriters start at the decision instead of assembling the file",
+        "Incomplete submissions are chased before review, not during it",
+        "Step 3 becomes an auditable intake queue with human sign-off"
+      ],
+      "risks": [
+        "Extraction errors distort risk data → source links, confidence, underwriter verifies",
+        "PII and financial data leak → encryption, retention limits, access logs, no model training",
+        "Bias in triage → checklist rules reviewed for fairness; no pricing or risk decision by AI"
+      ],
+      "metrics": [
+        "Intake prep time: baseline 45 min → target 25 min; kill above 38 min at day 90 (illustrative)",
+        "Missing-data catch rate: baseline 60% → target 90%; kill below 75% (illustrative)",
+        "Underwriter override rate: baseline none → target 10-30%; kill outside band (illustrative)"
+      ]
+    },
+    {
+      "id": "P3",
+      "order": 3,
+      "name": "Claims Adjuster Copilot",
+      "step": 5,
+      "slide_index": 8,
+      "body_id": 121,
+      "title_id": 120,
+      "step_box_id": 122,
+      "title": "Generative AI Opportunity: P3 Claims Copilot",
+      "step_box": [
+        "Step 5 - Claims",
+        "Receive, investigate and settle claims; recoveries"
+      ],
+      "what": [
+        "Summarizes first notice of loss, documents, photos and call audio into one brief",
+        "Drafts letters and status updates for the adjuster to review and send",
+        "Surfaces policy wording and prior correspondence with citations"
+      ],
+      "chain": [
+        "Adjusters open a brief instead of reading a full file; more cases per day",
+        "Step 5 triage and drafting are augmented; settlement decisions stay human",
+        "Claimants get consistent updates and shorter waits"
+      ],
+      "risks": [
+        "Sensitive claimant data exposed → least privilege, redaction, full audit log",
+        "Unfair or inconsistent outcomes → fairness testing by segment before pilot",
+        "Wrong coverage implication → draft only; the adjuster approves every letter"
+      ],
+      "metrics": [
+        "Claim setup time: baseline 30 min → target 18 min; kill above 25 min at day 90 (illustrative)",
+        "Draft-acceptance rate: baseline none → target 70%; kill below 50% (illustrative)",
+        "Complaint rate: baseline 3.0 per 1,000 claims → target ≤3.0; kill if above (illustrative)"
+      ]
+    },
+    {
+      "id": "P4",
+      "order": 4,
+      "name": "Broker & Customer Quote Assistant",
+      "step": 2,
+      "slide_index": 9,
+      "body_id": 121,
+      "title_id": 120,
+      "step_box_id": 122,
+      "title": "Generative AI Opportunity: P4 Quote Assistant",
+      "step_box": [
+        "Step 2 - Marketing & Distribution",
+        "Reach agents, brokers and buyers; support quoting"
+      ],
+      "what": [
+        "Answers product and coverage questions in chat and voice for brokers and customers",
+        "Collects quote-intake information and hands off to a licensed human agent",
+        "Never quotes a price or binds coverage; a human completes the transaction"
+      ],
+      "chain": [
+        "Step 2 gets 24/7 first response; agents spend time on advice, not FAQs",
+        "Consistent answers across channels, with every escalation recorded",
+        "Common questions feed back into the P1 knowledge base and product content"
+      ],
+      "risks": [
+        "Public-facing errors → guardrails, refusal rules, red-team tests before launch",
+        "Customer data privacy → consent notice, minimization, retention limits, DLP",
+        "Regulated advice or pricing → hard stop to a licensed human; handoff logged"
+      ],
+      "metrics": [
+        "FAQ containment: baseline 0% → target 55%; kill below 35% (illustrative)",
+        "Handoff acceptance: baseline none → target 90%; kill below 75% (illustrative)",
+        "Complaints: baseline 1.2 per 1,000 contacts → target ≤1.2; kill if above (illustrative)"
+      ]
+    }
+  ],
+  "rack": {
+    "columns": [
+      "Strategic alignment",
+      "Cost",
+      "Complexity",
+      "Data adequacy",
+      "Value capture certainty",
+      "Magnitude of benefit"
+    ],
+    "order": [
+      "P1",
+      "P2",
+      "P3",
+      "P4"
+    ],
+    "scores": {
+      "P1": [
+        4,
+        4,
+        4,
+        4,
+        5,
+        3
+      ],
+      "P2": [
+        5,
+        3,
+        3,
+        4,
+        4,
+        4
+      ],
+      "P3": [
+        5,
+        2,
+        2,
+        3,
+        3,
+        5
+      ],
+      "P4": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "scale_note_row0": [
+      "",
+      "",
+      "(1=Low, 5=High)",
+      "(1=High, 5=Low)",
+      "",
+      "(1=Low, 5=High)",
+      "",
+      ""
+    ]
+  },
+  "matrix": {
+    "plot": {
+      "left": 1.34,
+      "top": 1.0,
+      "width": 6.58,
+      "height": 3.89,
+      "xmin": 0.5,
+      "xmax": 5.5,
+      "ymin": 0.5,
+      "ymax": 5.5
+    },
+    "feasibility_formula": "mean(Cost, Complexity, Data adequacy)",
+    "benefit_formula": "mean(Magnitude of benefit, Strategic alignment)",
+    "size_rule": "value capture certainty: 4-5 High, 3 Medium, 1-2 Low",
+    "footnote_text": "Feasibility (x) = mean(Cost, Complexity, Data adequacy); Benefit (y) = mean(Magnitude of benefit, Strategic alignment). Bubble size = value capture certainty (4-5 High, 3 Medium, 1-2 Low). All scores 1-5, 5 favorable.",
+    "footnote_box": {
+      "left": 0.07,
+      "top": 0.55,
+      "width": 9.5,
+      "height": 0.42,
+      "pt": 9
+    },
+    "bubble_shapes": {
+      "P1": 149,
+      "P2": 149,
+      "P3": 150,
+      "P4": 151
+    },
+    "bubble_size_in": {
+      "High": [
+        0.45,
+        0.43
+      ],
+      "Medium": [
+        0.27,
+        0.27
+      ],
+      "Low": [
+        0.18,
+        0.17
+      ]
+    },
+    "label_shapes": {
+      "P1": 154,
+      "P2": 155,
+      "P3": 156,
+      "P4": "CLONE_OF_154"
+    },
+    "label_text": {
+      "P1": "P1 Knowledge Assistant",
+      "P2": "P2 Submission Intake",
+      "P3": "P3 Claims Copilot",
+      "P4": "P4 Quote Assistant"
+    },
+    "label_box": {
+      "width": 2.62,
+      "height": 0.37
+    },
+    "label_pos_in": {
+      "P1": [
+        5.33,
+        1.98
+      ],
+      "P2": [
+        5.37,
+        1.59
+      ],
+      "P3": [
+        1.01,
+        1.19
+      ],
+      "P4": [
+        0.6,
+        3.14
+      ]
+    },
+    "label_align": {
+      "P1": "r",
+      "P2": "l",
+      "P3": "r",
+      "P4": "r"
+    },
+    "new_ids": {
+      "label_P4": 159,
+      "bubble_P2": 158,
+      "footnote": 157
+    }
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "NBER",
+      "title": "Generative AI at Work, Working Paper 31161",
+      "authors": "Erik Brynjolfsson, Danielle Li, Lindsey Raymond",
+      "date": "April 2023 (rev. November 2023)",
+      "url": "https://www.nber.org/papers/w31161",
+      "figure_phrase": "14% issues resolved per hour",
+      "figure": "productivity (issues resolved per hour) up 14% on average, 34% for novice and low-skilled workers, from 5,179 customer-support agents",
+      "context": "staggered rollout of a GPT-3-based conversational assistant in one Fortune 500 support org"
+    },
+    {
+      "id": "S2",
+      "publisher": "Stanford HAI",
+      "title": "2025 AI Index Report",
+      "authors": "AI Index Steering Committee",
+      "date": "2025",
+      "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+      "figure_phrase": "78% of organizations reported using AI in 2024",
+      "figure": "78% of organizations reported using AI in 2024, up from 55% the year before",
+      "context": "business adoption of AI across functions, AI Index top takeaway 3"
+    },
+    {
+      "id": "S3",
+      "publisher": "Swiss Re",
+      "title": "How Generative AI Is Transforming Insurance Claims: Inside Swiss Re's ClaimsGenAI",
+      "authors": "Florian Maurer, Vincent Plantard",
+      "date": "20 June 2025",
+      "url": "https://www.swissre.com/risk-knowledge/advancing-societal-benefits-digitalisation/how-generative-ai-is-transforming-insurance-claims-claimsgenai.html",
+      "figure_phrase": "40,000+ corporate claims",
+      "figure": "40,000+ annual corporate claims; over 1,000 anomaly alerts generated in the first year after mid-2024 deployment",
+      "context": "GenAI triages and organises claims documents for handlers; decision-making stays with people"
+    },
+    {
+      "id": "S4",
+      "publisher": "Allianz",
+      "title": "Agentic AI in Insurance - Project Nemo",
+      "authors": "Allianz SE Media Center",
+      "date": "3 November 2025",
+      "url": "https://www.allianz.com/en/mediacenter/news/articles/251103-when-the-storm-clears-so-should-the-claim-queue.html",
+      "figure_phrase": "80% cut in claim processing",
+      "figure": "80% reduction in claim processing and settlement time for food-spoilage claims under AUD 500 in Australia",
+      "context": "seven specialised AI agents, human-in-the-loop; payout decisions are never automated"
+    },
+    {
+      "id": "S5",
+      "publisher": "NAIC",
+      "title": "Model Bulletin on the Use of Artificial Intelligence Systems by Insurers",
+      "authors": "National Association of Insurance Commissioners",
+      "date": "adopted 4 December 2023",
+      "url": "https://content.naic.org/article/naic-members-approve-model-bulletin-use-ai-insurers",
+      "pdf": "https://content.naic.org/sites/default/files/inline-files/2023-12-4%20Model%20Bulletin%5FAdopted%5F0.pdf",
+      "figure_phrase": "NAIC Model Bulletin",
+      "figure": "insurers are expected to maintain a written AIS Program covering governance, risk management controls and internal audit",
+      "context": "regulatory expectations for insurer use of AI; the program may adopt the NIST AI RMF"
+    },
+    {
+      "id": "S6",
+      "publisher": "NIST",
+      "title": "AI Risk Management Framework: Generative AI Profile (NIST AI 600-1)",
+      "authors": "Autio, Schwartz, Dunietz, Jain, Stanley, Tabassi, Hall, Roberts",
+      "date": "26 July 2024",
+      "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "figure_phrase": "NIST AI 600-1",
+      "figure": "cross-sectoral generative-AI risk profile, companion to AI RMF 1.0 (DOI 10.6028/NIST.AI.600-1)",
+      "context": "voluntary governance and lifecycle controls for GenAI risks"
+    }
+  ],
+  "hundred_days": [
+    {
+      "head": "Days 1-30: govern and equip",
+      "bullets": [
+        "Responsible AI policy, AI governance board and the no-automated-decision rule",
+        "Data audit of candidate sources: policy forms, procedures, submissions, claim files",
+        "Team in place: 2.0 FTE hire plus 2.5 FTE assigned (illustrative)"
+      ]
+    },
+    {
+      "head": "Days 31-60: build P1",
+      "bullets": [
+        "Retrieval pipeline over policy forms and procedures with citations",
+        "Offline evaluation set of 200 questions with a 60% kill floor",
+        "Logging, access control and redaction rules on the shared platform"
+      ]
+    },
+    {
+      "head": "Days 61-100: pilot and decide",
+      "bullets": [
+        "P1 pilot with 50 staff in policy servicing; weekly quality review",
+        "Day-100 go/no-go gate against the kill metrics; scale or stop",
+        "P2 discovery starts in parallel: submission data and workflow mapping"
+      ]
+    },
+    {
+      "head": "What the first 100 days do not include",
+      "bullets": [
+        "P2, P3 and P4 ship in months 4-18, each behind an entry gate",
+        "No external customer interface goes live before guardrails are proven"
+      ]
+    }
+  ],
+  "org": [
+    {
+      "head": "How we should organize",
+      "bullets": [
+        "Start with a centralized GenAI Center of Excellence: 6.5 FTE (illustrative)",
+        "Roles: lead, 2 ML engineers, data engineer, architect, risk analyst, product owner",
+        "Business partners from underwriting, claims, service and distribution are named"
+      ]
+    },
+    {
+      "head": "Why this organizational structure",
+      "bullets": [
+        "Scarce talent and no prior adoption: one team concentrates skills and standards",
+        "One shared platform prevents four parallel tool stacks and four risk reviews",
+        "One accountable owner for the responsible AI program our regulator expects"
+      ]
+    },
+    {
+      "head": "Transition plan (if applicable)",
+      "bullets": [
+        "Move to hub-and-spoke at month 9-12, once P1 is in production and P2 is piloting",
+        "Trigger criteria: 2 projects live, platform SLOs met 60 days, 3 trained spokes",
+        "Spokes own use cases and outcomes; the hub owns platform, standards and training"
+      ]
+    }
+  ],
+  "talent": [
+    {
+      "head": "Talent: hire, upskill or partner (FTE illustrative)",
+      "bullets": [
+        "Hire: 2 ML engineers and 1 data engineer - scarce build skills (3.0 FTE)",
+        "Upskill: 400 staff trained on prompts, verification and limits (2.5 FTE)",
+        "Partner: integrator for document extraction and model-risk review (1.0 FTE)"
+      ]
+    },
+    {
+      "head": "Tiered training for three audiences",
+      "bullets": [
+        "Executives: 2-hour briefing on value, risk and the decisions they must make",
+        "Business users: 3-hour hands-on course with sandbox data and safe-use rules",
+        "Builders: prompt, retrieval and evaluation engineering with certification"
+      ]
+    },
+    {
+      "head": "Data-driven culture",
+      "bullets": [
+        "Champions network: 15 per business unit, monthly forum, shared dashboard",
+        "Shared metrics reviewed monthly: adoption, quality, cycle time, savings",
+        "Data ownership and quality: named owners, quality SLOs, data literacy"
+      ]
+    },
+    {
+      "head": "Change management and honest job-impact talk",
+      "bullets": [
+        "Be honest: some tasks shrink; we redeploy, reskill and share gains first",
+        "Managers publish team changes; HR tracks role transitions and training"
+      ]
+    }
+  ],
+  "ask": [
+    {
+      "head": "Decisions we need from you in the first 30 days",
+      "bullets": [
+        "Approve the responsible AI policy and the no-automated-decision rule",
+        "Name executive sponsors for P1 (policy servicing) and P2 (underwriting)",
+        "Approve the day-100 go/no-go gate as the only decision point for P1"
+      ]
+    },
+    {
+      "head": "Budget for days 1-100 (illustrative)",
+      "bullets": [
+        "Platform, retrieval and evaluation tooling: $0.9M",
+        "3.0 FTE hires plus upskilling for 400 staff: $1.1M",
+        "Independent model-risk and fairness review: $0.4M - total $2.4M"
+      ]
+    },
+    {
+      "head": "Capacity",
+      "bullets": [
+        "6.5 FTE for days 1-100: 3.0 hire, 2.5 upskill, 1.0 partner",
+        "0.5 FTE from each business unit, named by the sponsor"
+      ]
+    },
+    {
+      "head": "What you get for it (illustrative targets)",
+      "bullets": [
+        "P1 in pilot by day 100 with kill metrics, not a commitment to scale",
+        "One reusable platform that P2-P4 inherit instead of four separate builds"
+      ]
+    }
+  ],
+  "sources_slide": [
+    {
+      "head": "Verified external evidence (pages fetched 21 December 2026)",
+      "bullets": [
+        "+14% issues resolved per hour, +34% for novice and low-skilled agents: Brynjolfsson, Li and Raymond, NBER Working Paper 31161 (2023)",
+        "78% of organizations reported using AI in 2024, up from 55%: Stanford HAI, 2025 AI Index Report",
+        "40,000+ corporate claims a year and 1,000+ anomaly alerts in year one: Swiss Re, ClaimsGenAI (20 June 2025)",
+        "80% cut in claim processing and settlement time, human makes payout: Allianz Project Nemo (3 November 2025)",
+        "Written AI systems program with governance and controls expected: NAIC Model Bulletin, adopted 4 December 2023",
+        "Generative AI risk profile for the AI Risk Management Framework: NIST AI 600-1 (26 July 2024)"
+      ]
+    },
+    {
+      "head": "Meridian Harbor Insurance figures",
+      "bullets": [
+        "Company volumes, baselines, targets, budget and FTE are illustrative assumptions",
+        "No real employer, client or colleague information is used in this deck",
+        "Full citations with URLs: docs/sources.md"
+      ]
+    }
+  ],
+  "slides": [
+    {
+      "index": 1,
+      "kind": "template",
+      "title": "Meridian Harbor Insurance - fictitious company (course exercise)",
+      "shapes": {
+        "65": [
+          "Meridian Harbor Insurance - fictitious company (course exercise)"
+        ],
+        "66": [
+          "Generative AI Strategy: First 100 Days and the Roadmap"
+        ],
+        "67": [
+          "Eduardo Claudio Nicacio",
+          "Head of Generative AI",
+          "",
+          "Prepared for the CEO | December 2026"
+        ]
+      },
+      "notes": "Frame the ask. We have not adopted GenAI; I am asking for the first 100 days of a governed program. Meridian Harbor Insurance is fictitious and every company figure in this deck is illustrative. No real employer or client information is used."
+    },
+    {
+      "index": 2,
+      "kind": "template",
+      "title": "Executive Summary",
+      "shapes": {
+        "72": [
+          "Executive Summary",
+          ""
+        ],
+        "73": [
+          "Four GenAI opportunities, sequenced by risk and reuse",
+          "1 Service Knowledge Assistant (internal) - P1 first",
+          "2 Underwriting Intake and 3 Claims Copilot - P2, P3",
+          "4 Broker & Customer Quote Assistant - P4 last",
+          "",
+          "Roadmap: P1 in days 1-100; P2-P4 in months 4-18",
+          "",
+          "Expected results (illustrative targets)",
+          "P1 pilot: 30% faster staff answers, 70% grounded",
+          "One platform: retrieval, evaluation, logging, governance",
+          "Ask: $2.4M, 6.5 FTE for days 1-100 (slide 16)"
+        ]
+      },
+      "notes": "The one-minute version: four opportunities, one shared platform, P1 first, then P2-P4 over months 4-18. Targets are illustrative. Land the ask early - budget, capacity and three decisions are on slide 16.",
+      "title_shape": 72
+    },
+    {
+      "index": 3,
+      "kind": "new",
+      "title": "Company Context and Business Factors",
+      "sections": [
+        {
+          "head": "Meridian Harbor Insurance - fictitious, created for this course",
+          "bullets": [
+            "Mid-size US property and casualty insurer selling through agents and brokers",
+            "No generative AI adopted yet; legacy core systems for policy, billing and claims",
+            "Presented by Eduardo Claudio Nicacio, newly appointed Head of Generative AI"
+          ]
+        },
+        {
+          "head": "Business factors driving the case for GenAI",
+          "bullets": [
+            "Expense ratio pressure: costs must fall while service levels hold",
+            "Slow underwriting and claims cycle times delay revenue and customer trust",
+            "Knowledge locked in documents and in retiring experts limits consistency",
+            "Regulatory scrutiny on privacy, fairness and explainability (NAIC, NIST)"
+          ]
+        },
+        {
+          "head": "What this means for the strategy",
+          "bullets": [
+            "Start with internal knowledge: low external risk, highest reuse of the platform",
+            "No GenAI system makes an underwriting, pricing or claim decision",
+            "All Meridian Harbor figures in this deck are illustrative assumptions"
+          ]
+        }
+      ],
+      "notes": "Five pressures before the diagram: expense ratio, trapped knowledge, cycle times, regulation, legacy systems. Say the label out loud: fictitious company, illustrative numbers, no automated underwriting, pricing or claim decisions."
+    },
+    {
+      "index": 4,
+      "kind": "template",
+      "title": "Current Value Chain",
+      "derived": "value_chain",
+      "title_shape": 83,
+      "notes": "Walk left to right. Time and knowledge are trapped in step 3 intake and step 5 claims, and step 4 holds the documents staff search every day. This is the baseline GenAI has to improve."
+    },
+    {
+      "index": 5,
+      "kind": "template",
+      "title": "Generative AI Opportunities on the Value Chain",
+      "derived": "opportunities_diagram",
+      "title_shape": 93,
+      "notes": "Four opportunities on steps 2-5. Step 1 (product and pricing) is deliberately untouched because pricing stays human. Each caption maps to one of the next four slides: P4 on step 2, P2 on step 3, P1 on step 4, P3 on step 5."
+    },
+    {
+      "index": 6,
+      "kind": "template",
+      "title": "Generative AI Opportunity: P1 Knowledge Assistant",
+      "derived": "detail",
+      "opp": "P1",
+      "notes": "P1 is the low-risk start: internal only, answers come from our own documents with citations. It builds the retrieval, evaluation, logging and governance platform that P2, P3 and P4 all reuse. Kill metrics: answer time above 10 min, grounded rate below 60%, adoption below 30%."
+    },
+    {
+      "index": 7,
+      "kind": "template",
+      "title": "Generative AI Opportunity: P2 Submission Intake",
+      "derived": "detail",
+      "opp": "P2",
+      "notes": "P2 reuses the P1 platform and adds document extraction plus human review. It attacks underwriting cycle time - the underwriter still makes every risk decision. Watch extraction accuracy, data leakage and fairness of triage."
+    },
+    {
+      "index": 8,
+      "kind": "template",
+      "title": "Generative AI Opportunity: P3 Claims Copilot",
+      "derived": "detail",
+      "opp": "P3",
+      "notes": "P3 is the largest benefit and the highest risk: sensitive claimant data and fairness testing. It reuses P2's extraction and review patterns, drafts only, and the adjuster approves every letter. Settlement decisions stay human."
+    },
+    {
+      "index": 9,
+      "kind": "template",
+      "title": "Generative AI Opportunity: P4 Quote Assistant",
+      "derived": "detail",
+      "opp": "P4",
+      "notes": "P4 is external, so it goes last: it reuses P1's knowledge base and P2's intake with guardrails proven on internal systems first. Hard stop to a licensed human for advice or price; handoffs are logged."
+    },
+    {
+      "index": 10,
+      "kind": "template",
+      "title": "Our Highest-Priority Generative AI Projects",
+      "derived": "rack",
+      "table_shape": 127,
+      "title_shape": 128,
+      "notes": "RACK_AND_STACK_NOTES_PLACEHOLDER"
+    },
+    {
+      "index": 11,
+      "kind": "template",
+      "title": "Generative AI Opportunity Matrix",
+      "derived": "matrix",
+      "title_shape": 153,
+      "notes": "Read it as four different bets. P1 sits high-feasibility, mid-benefit: the quick win that builds the platform. P2 is balanced. P3 is the biggest prize at low feasibility - that is exactly why it is third, not first. P4 is low on both, so it is last. Bubble size is value-capture certainty."
+    },
+    {
+      "index": 12,
+      "kind": "template",
+      "title": "Roadmap",
+      "derived": "roadmap",
+      "title_shape": 176,
+      "notes": "SEQUENCING_NOTES_PLACEHOLDER"
+    },
+    {
+      "index": 13,
+      "kind": "new",
+      "title": "The First 100 Days",
+      "sections_ref": "hundred_days",
+      "notes": "Only P1 reaches a pilot inside 100 days; the day-100 gate is the decision point. Days 1-30 are governance, policy, data audit and team; 31-60 build and offline evaluation; 61-100 pilot and go/no-go, with P2 discovery running in parallel. Nothing external ships in 100 days."
+    },
+    {
+      "index": 14,
+      "kind": "template",
+      "title": "Human Capital Strategy",
+      "derived": "org",
+      "title_shape": 182,
+      "notes": "Centralized CoE first because talent is scarce and we have no prior adoption: one platform, one policy, one owner. Hub-and-spoke only when the triggers are met - P1 in production, P2 piloting, platform stable for 60 days, spokes trained in three units."
+    },
+    {
+      "index": 15,
+      "kind": "new",
+      "title": "Talent and Data-Driven Culture",
+      "sections_ref": "talent",
+      "sections": [],
+      "notes": "Buy 3.0 FTE of scarce build skill, upskill 400 users, partner for extraction and model risk. Tiered training for executives, business users and builders. Champions, monthly shared metrics and named data owners make it a data-driven culture. Be honest about job impact: some tasks shrink, and we redeploy first."
+    },
+    {
+      "index": 16,
+      "kind": "new",
+      "title": "The Ask: Decisions and Budget Needed",
+      "sections_ref": "ask",
+      "sections": [],
+      "notes": "Three decisions in 30 days: approve the responsible AI policy and the no-automated-decision rule, name sponsors for P1 and P2, approve the day-100 gate. Budget $2.4M and 6.5 FTE for days 1-100, all illustrative. In return you get a pilot with kill metrics and one reusable platform."
+    },
+    {
+      "index": 17,
+      "kind": "new",
+      "title": "Sources and Evidence",
+      "sections_ref": "sources_slide",
+      "sections": [],
+      "notes": "Separate the two categories explicitly: the top block is external evidence I fetched and read; the bottom block is illustrative assumptions about Meridian Harbor. Full URLs and dates are in docs/sources.md."
+    }
+  ],
+  "roadmap_justifications": {
+    "P1": "Start here: internal and low risk, and it builds the retrieval, evaluation, logging and governance platform every later project reuses.",
+    "P2": "Reuses P1's platform and adds document extraction with human review, attacking underwriting cycle time at moderate cost.",
+    "P3": "Largest benefit but third: it reuses P2's extraction and review and needs maturity to handle sensitive claimant data and fairness testing.",
+    "P4": "External exposure means it goes last, reusing P1's knowledge base and P2's intake with guardrails already proven."
+  },
+  "roadmap_projects": {
+    "P1": [
+      "Project 1:",
+      "P1 Service Knowledge Assistant"
+    ],
+    "P2": [
+      "Project 2:",
+      "P2 Underwriting Submission Intake"
+    ],
+    "P3": [
+      "Project 3:",
+      "P3 Claims Adjuster Copilot"
+    ],
+    "P4": [
+      "Project 4:",
+      "P4 Broker & Customer Quote Assistant"
+    ]
+  },
+  "captions_s4": {
+    "99": {
+      "x_emu": 2003663,
+      "text": [
+        "P4 Quote Assistant",
+        "Chat and voice quote intake with human handoff"
+      ]
+    },
+    "100": {
+      "x_emu": 3787350,
+      "text": [
+        "P2 Submission Intake",
+        "Extracts broker emails and PDFs; flags gaps"
+      ]
+    },
+    "101": {
+      "x_emu": 5571050,
+      "text": [
+        "P1 Knowledge Assistant",
+        "Answers staff questions from documents, cited"
+      ]
+    },
+    "102": {
+      "x_emu": 7354725,
+      "text": [
+        "P3 Claims Copilot",
+        "Summarizes loss files; drafts letters"
+      ],
+      "clone_of": 99
+    }
+  },
+  "rack_notes": [
+    "Intro: scores are 1-5, 5 favorable; Cost and Complexity are scored so that 5 means low cost / low complexity.",
+    "P1 Strategic alignment 4: supports service quality and knowledge retention goals, not the top-line plan.",
+    "P1 Cost 4: low - internal retrieval over documents we already own, on existing cloud spend.",
+    "P1 Complexity 4: low - retrieval and citations with no workflow or core-system integration.",
+    "P1 Data adequacy 4: policy forms and procedures are curated and already stored electronically.",
+    "P1 Value capture certainty 5: savings land in internal service metrics we already measure.",
+    "P1 Magnitude of benefit 3: real but bounded labor-time savings in one function.",
+    "P2 Strategic alignment 5: directly attacks underwriting cycle time and the expense ratio.",
+    "P2 Cost 3: moderate - extraction tuning plus integration into the intake workflow.",
+    "P2 Complexity 3: moderate - extraction with human review inside an existing queue.",
+    "P2 Data adequacy 4: broker submissions arrive daily as email and PDF with known fields.",
+    "P2 Value capture certainty 4: intake time savings are visible and auditable.",
+    "P2 Magnitude of benefit 4: underwriter capacity released across the whole book.",
+    "P3 Strategic alignment 5: claims is the largest cost center and the biggest cycle-time problem.",
+    "P3 Cost 2: high - multimodal files, call audio, fairness testing and audit tooling.",
+    "P3 Complexity 2: high - sensitive claimant data, regulation and workflow change.",
+    "P3 Data adequacy 3: files are rich but unstructured, inconsistent and partly paper.",
+    "P3 Value capture certainty 3: benefits depend on adjuster adoption we cannot yet prove.",
+    "P3 Magnitude of benefit 5: the largest cycle-time and cost prize on the board.",
+    "P4 Strategic alignment 3: helps growth and service, but not the expense-ratio problem.",
+    "P4 Cost 2: high - public chat and voice channels, guardrails and integration.",
+    "P4 Complexity 2: high - external exposure, product content and escalation paths.",
+    "P4 Data adequacy 2: weak - product content is incomplete and inconsistent across lines.",
+    "P4 Value capture certainty 2: value depends on conversion we cannot yet measure.",
+    "P4 Magnitude of benefit 2: helpful, but modest compared with the internal three."
+  ],
+  "sequencing_notes": "Why P3 is third despite the largest benefit: P1 is internal, low risk, and builds the retrieval, evaluation, logging and governance platform that everything else reuses. P2 reuses that platform and adds document extraction with human review. P3 then reuses P2's extraction and review patterns, but it touches sensitive claimant data and needs fairness testing, so it requires the maturity P1 and P2 prove first - sequencing it earlier would put regulated, high-harm data on an unproven platform. P4 is external-facing, so it comes last, reusing P1's knowledge base and P2's intake with guardrails already proven. Entry gates: P2 starts only after the P1 day-100 go/no-go passes; P3 starts only after P2's extraction accuracy and review workflow hold for one quarter; P4 starts only after P1 knowledge quality and P2 intake guardrails pass a red-team review. Trade-off accepted: we defer the biggest benefit to buy evidence for regulators and the board."
+}
