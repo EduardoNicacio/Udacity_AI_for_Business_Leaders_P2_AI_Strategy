@@ -459,7 +459,7 @@
       "bullets": [
         "Responsible AI policy, AI governance board and the no-automated-decision rule",
         "Data audit of candidate sources: policy forms, procedures, submissions, claim files",
-        "Team in place: 2.0 FTE hire plus 2.5 FTE assigned (illustrative)"
+        "Team in place: 3.0 FTE hire plus 2.5 FTE assigned (illustrative)"
       ]
     },
     {
@@ -792,7 +792,7 @@
     }
   ],
   "roadmap_justifications": {
-    "P1": "Start here: internal and low risk, and it builds the retrieval, evaluation, logging and governance platform every later project reuses.",
+    "P1": "Days 1-100: low risk, builds the platform later projects reuse, and a day-100 pilot win gives employees, sponsors and the CEO proof to back P2-P4.",
     "P2": "Reuses P1's platform and adds document extraction with human review, attacking underwriting cycle time at moderate cost.",
     "P3": "Largest benefit but third: it reuses P2's extraction and review and needs maturity to handle sensitive claimant data and fairness testing.",
     "P4": "External exposure means it goes last, reusing P1's knowledge base and P2's intake with guardrails already proven."
@@ -873,5 +873,5 @@
     "P4 Value capture certainty 2: value depends on conversion we cannot yet measure.",
     "P4 Magnitude of benefit 2: helpful, but modest compared with the internal three."
   ],
-  "sequencing_notes": "Why P3 is third despite the largest benefit: P1 is internal, low risk, and builds the retrieval, evaluation, logging and governance platform that everything else reuses. P2 reuses that platform and adds document extraction with human review. P3 then reuses P2's extraction and review patterns, but it touches sensitive claimant data and needs fairness testing, so it requires the maturity P1 and P2 prove first - sequencing it earlier would put regulated, high-harm data on an unproven platform. P4 is external-facing, so it comes last, reusing P1's knowledge base and P2's intake with guardrails already proven. Entry gates: P2 starts only after the P1 day-100 go/no-go passes; P3 starts only after P2's extraction accuracy and review workflow hold for one quarter; P4 starts only after P1 knowledge quality and P2 intake guardrails pass a red-team review. Trade-off accepted: we defer the biggest benefit to buy evidence for regulators and the board."
+  "sequencing_notes": "Why P3 is third despite the largest benefit: P1 is internal, low risk, and builds the retrieval, evaluation, logging and governance platform that everything else reuses. P2 reuses that platform and adds document extraction with human review. P3 then reuses P2's extraction and review patterns, but it touches sensitive claimant data and needs fairness testing, so it requires the maturity P1 and P2 prove first - sequencing it earlier would put regulated, high-harm data on an unproven platform. P4 is external-facing, so it comes last, reusing P1's knowledge base and P2's intake with guardrails already proven. Entry gates: P2 starts only after the P1 day-100 go/no-go passes; P3 starts only after P2's extraction accuracy and review workflow hold for one quarter; P4 starts only after P1 knowledge quality and P2 intake guardrails pass a red-team review. Trade-off accepted: we defer the biggest benefit to buy evidence for regulators and the board. Going first also changes the room: a visible day-100 result gives employees, business sponsors and the CEO evidence to back P2 and P3."
 }
