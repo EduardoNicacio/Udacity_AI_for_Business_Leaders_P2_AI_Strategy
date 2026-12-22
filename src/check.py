@@ -309,8 +309,46 @@ def main():
             check("matrix-plot-%s" % attr, abs(v - plot[key]) <= TOL, "plot %s %.3f != %.3f" % (attr, v, plot[key]))
     bubble_ids = {"P1": 149, "P2": m["new_ids"]["bubble_P2"], "P3": 150, "P4": 151}
     label_ids = {"P1": 154, "P2": 155, "P3": 156, "P4": m["new_ids"]["label_P4"]}
-    check("matrix-legend-141", by_id(s11, 141) is not None and by_id(s11, 141).shape_type == 6,
-          "legend group 141 missing")
+    legend = by_id(s11, 141)
+    check("matrix-legend-141", legend is not None and legend.shape_type == 6, "legend group 141 missing")
+    if legend is not None and legend.shape_type == 6:
+        lg = m["legend"]
+        gl, gt = inches(legend.left), inches(legend.top)
+        gw, gh = inches(legend.width), inches(legend.height)
+        gb = lg["group_box_in"]
+        check("matrix-legend-box", abs(gl - gb[0]) <= 0.02 and abs(gt - gb[1]) <= 0.02
+              and abs(gw - gb[2]) <= 0.02 and abs(gh - gb[3]) <= 0.02,
+              "legend box at (%.2f,%.2f,%.2fx%.2f), expected %r" % (gl, gt, gw, gh, gb))
+        kids = {sh.shape_id: sh for sh in legend.shapes}
+        hd = kids.get(lg["heading_id"])
+        check("matrix-legend-heading", hd is not None and shape_text(hd).strip() == lg["heading_text"],
+              "legend heading %r" % (shape_text(hd) if hd is not None else None))
+        seen_c = []
+        for row in lg["rows"]:
+            key = row["score"]
+            ew, eh = m["bubble_size_in"][key]
+            circ = kids.get(row["circle_id"])
+            lab = kids.get(row["label_id"])
+            if not check("matrix-legend-circle-%s" % key, circ is not None, "legend circle %s missing" % key):
+                continue
+            cw, ch = inches(circ.width), inches(circ.height)
+            ccx, ccy = inches(circ.left) + cw / 2.0, inches(circ.top) + ch / 2.0
+            check("matrix-legend-circle-size-%s" % key, abs(cw - ew) <= 0.01 and abs(ch - eh) <= 0.01,
+                  "legend circle score %s is %.3fx%.3f, expected %.3fx%.3f" % (key, cw, ch, ew, eh))
+            check("matrix-legend-circle-pos-%s" % key,
+                  abs(ccx - lg["center_x_in"]) <= 0.02 and abs(ccy - row["y_in"]) <= 0.02,
+                  "legend circle score %s centre (%.3f,%.3f)" % (key, ccx, ccy))
+            seen_c.append((key, round(cw, 3)))
+            check("matrix-legend-label-%s" % key, lab is not None and shape_text(lab).strip() == key,
+                  "legend label %s = %r" % (key, shape_text(lab) if lab is not None else None))
+            if lab is not None:
+                for p in lab.text_frame.paragraphs:
+                    for r in p.runs:
+                        check("matrix-legend-label-pt-%s" % key,
+                              r.font.size is not None and r.font.size.pt >= 9.0,
+                              "legend label run below 9 pt: %r" % r.text[:30])
+        check("matrix-legend-sizes-distinct", len({w for _, w in seen_c}) == len(lg["rows"]),
+              "legend circle sizes not distinct: %r" % (seen_c,))
     check("matrix-152-gone", by_id(s11, 152) is None, "hint 152 still present")
 
     axis_v = by_id(s11, 134)
@@ -320,13 +358,14 @@ def main():
 
     ink_rects = {}
     bubble_rects = {}
+    bubble_widths = {}
     for pid in PIDS:
         sc = c["rack"]["scores"][pid]
         f = (sc[1] + sc[2] + sc[3]) / 3.0
         b = (sc[5] + sc[0]) / 2.0
         cx = plot["left"] + (f - plot["xmin"]) / (plot["xmax"] - plot["xmin"]) * plot["width"]
         cy = plot["top"] + (plot["ymax"] - b) / (plot["ymax"] - plot["ymin"]) * plot["height"]
-        cert = "High" if sc[4] >= 4 else ("Medium" if sc[4] == 3 else "Low")
+        cert = str(sc[4])   # bubble size reflects the project's own value capture certainty score
         ew, eh = m["bubble_size_in"][cert]
         bub = by_id(s11, bubble_ids[pid])
         if not check("matrix-bubble-%s" % pid, bub is not None, "bubble shape for %s missing" % pid):
@@ -337,7 +376,8 @@ def main():
               abs(bl + bw / 2.0 - cx) <= 0.02 and abs(bt + bh / 2.0 - cy) <= 0.02,
               "%s bubble centre (%.3f,%.3f) != computed (%.3f,%.3f)" % (pid, bl + bw / 2, bt + bh / 2, cx, cy))
         check("matrix-bubble-size-%s" % pid, abs(bw - ew) <= 0.01 and abs(bh - eh) <= 0.01,
-              "%s bubble size %.3fx%.3f != %s %.3fx%.3f" % (pid, bw, bh, cert, ew, eh))
+              "%s bubble size %.3fx%.3f != score %s %.3fx%.3f" % (pid, bw, bh, cert, ew, eh))
+        bubble_widths[pid] = (sc[4], round(bw, 3))
         bubble_rects[pid] = (bl, bt, bl + bw, bt + bh)
 
         lbl = by_id(s11, label_ids[pid])
@@ -386,6 +426,13 @@ def main():
                 check("matrix-label-vs-label-%s-%s" % (a, b), not overlaps(ink_rects[a], ink_rects[b], PAD),
                       "labels %s and %s ink overlap" % (a, b))
 
+    check("matrix-bubble-sizes-distinct", len({w for _, w in bubble_widths.values()}) == len(PIDS),
+          "bubble widths not distinct across scores: %r" % bubble_widths)
+    check("matrix-bubble-size-order",
+          all(bubble_widths[a][1] > bubble_widths[b][1]
+              for a in PIDS for b in PIDS if bubble_widths[a][0] > bubble_widths[b][0]),
+          "larger certainty score must give larger bubble: %r" % bubble_widths)
+
     fn = by_id(s11, m["new_ids"]["footnote"])
     if check("matrix-footnote-exists", fn is not None and getattr(fn, "has_text_frame", False), "footnote 157 missing"):
         check("matrix-footnote-text", fn.text_frame.text.strip() == m["footnote_text"], "footnote text differs")
@@ -419,6 +466,26 @@ def main():
         tops.append(inches(sh.top))
     check("roadmap-justification-order", all(tops[i] < tops[i + 1] for i in range(3)) and len(set(tops)) == 4,
           "justification boxes not top-to-bottom: %r" % tops)
+    eg = specs[11].get("entry_gates")
+    if check("roadmap-entry-gates-spec", bool(eg), "slide 12 spec has no entry_gates"):
+        egb = by_id(s12, eg["id"])
+        if check("roadmap-entry-gates-exists", egb is not None and getattr(egb, "has_text_frame", False),
+                 "entry gates textbox %s missing" % eg["id"]):
+            check("roadmap-entry-gates-text", egb.text_frame.text.strip() == eg["text"],
+                  "entry gates text = %r" % egb.text_frame.text)
+            for p in egb.text_frame.paragraphs:
+                for r in p.runs:
+                    check("roadmap-entry-gates-11pt", r.font.size is not None and r.font.size.pt >= 11.0,
+                          "entry gates run at %s" % r.font.size)
+            el, et = inches(egb.left), inches(egb.top)
+            eb = inches(egb.top + egb.height)
+            check("roadmap-entry-gates-pos", abs(el - eg["box_in"][0]) <= 0.02 and abs(et - eg["box_in"][1]) <= 0.02,
+                  "entry gates at (%.2f,%.2f)" % (el, et))
+            boxes_bottom = max(inches(by_id(s12, sid).top + by_id(s12, sid).height) for sid in (161, 174, 173, 175))
+            check("roadmap-entry-gates-below-boxes", et >= boxes_bottom + 0.10,
+                  "entry gates top %.2f too close to justification boxes (bottom %.2f)" % (et, boxes_bottom))
+            check("roadmap-entry-gates-in-slide", eb <= SLIDE_H_IN - 0.05,
+                  "entry gates bottom %.2f too close to slide edge" % eb)
 
     # ---------------------------------------------------------------- 10 value-chain + opportunity diagram
     s4, s5 = slides[3], slides[4]

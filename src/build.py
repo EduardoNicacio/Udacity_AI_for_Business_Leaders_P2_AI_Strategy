@@ -11,6 +11,8 @@ import sys
 
 from lxml import etree
 from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.text import MSO_ANCHOR
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
@@ -266,8 +268,7 @@ def build():
                 b = (sc[5] + sc[0]) / 2.0                    # Magnitude, Strategic alignment
                 cx = plot["left"] + (f - plot["xmin"]) / (plot["xmax"] - plot["xmin"]) * plot["width"]
                 cy = plot["top"] + (plot["ymax"] - b) / (plot["ymax"] - plot["ymin"]) * plot["height"]
-                cert = "High" if sc[4] >= 4 else ("Medium" if sc[4] == 3 else "Low")
-                w, h = m["bubble_size_in"][cert]
+                w, h = m["bubble_size_in"][str(sc[4])]   # one distinct size per score 1-5
                 bub = find_shape(slide, bubble_ids[pid])
                 bub.left, bub.top = Inches(cx - w / 2.0), Inches(cy - h / 2.0)
                 bub.width, bub.height = Inches(w), Inches(h)
@@ -282,6 +283,59 @@ def build():
                         pPr = etree.SubElement(p_el, qn("a:pPr"))
                         p_el.insert(0, pPr)
                     pPr.set("algn", m["label_align"][pid])
+            # legend: one distinct bubble size per value-capture-certainty score (1-5)
+            lg = m["legend"]
+            grp = find_shape(slide, lg["group_id"])
+            grp_el = grp._element
+            gx = grp_el.find(qn("p:grpSpPr")).find(qn("a:xfrm"))
+
+            def put(xfrm_el, off_tag, ext_tag, x, y, w, h):
+                off, ext = xfrm_el.find(qn(off_tag)), xfrm_el.find(qn(ext_tag))
+                off.set("x", str(int(round(x * EMU_IN))))
+                off.set("y", str(int(round(y * EMU_IN))))
+                ext.set("cx", str(int(round(w * EMU_IN))))
+                ext.set("cy", str(int(round(h * EMU_IN))))
+
+            # make child coordinates equal slide inches (identity mapping) and reposition group
+            put(gx, "a:off", "a:ext", *lg["group_box_in"])
+            put(gx, "a:chOff", "a:chExt", *lg["group_box_in"])
+
+            def legend_child(sp_el, sid):
+                for sp in sp_el.findall(qn("p:sp")):
+                    if sp.xpath("./p:nvSpPr/p:cNvPr")[0].get("id") == str(sid):
+                        return sp
+                raise KeyError("legend child %s not found" % sid)
+
+            src_c = legend_child(grp_el, lg["clone_source_circle"])
+            src_l = legend_child(grp_el, lg["clone_source_label"])
+            for cid in lg["clone_circle_ids"]:
+                el = copy.deepcopy(src_c)
+                set_shape_id_name(el, cid, "Legend circle %s" % cid)
+                grp_el.append(el)
+            for lid in lg["clone_label_ids"]:
+                el = copy.deepcopy(src_l)
+                set_shape_id_name(el, lid, "Legend label %s" % lid)
+                grp_el.append(el)
+
+            kids = {sh.shape_id: sh for sh in grp.shapes}
+            hd = kids[lg["heading_id"]]
+            hd.left, hd.top, hd.width, hd.height = [Inches(v) for v in lg["heading_box_in"]]
+            set_shape_paras(hd, [lg["heading_text"]])
+            for row in lg["rows"]:
+                key = row["score"]
+                w, h = m["bubble_size_in"][key]
+                circ = kids[row["circle_id"]]
+                circ.left, circ.top = Inches(lg["center_x_in"] - w / 2.0), Inches(row["y_in"] - h / 2.0)
+                circ.width, circ.height = Inches(w), Inches(h)
+                lb = kids[row["label_id"]]
+                lb.left = Inches(lg["label_x_in"])
+                lb.top = Inches(row["y_in"] - lg["label_h_in"] / 2.0)
+                lb.width, lb.height = Inches(lg["label_w_in"]), Inches(lg["label_h_in"])
+                set_shape_paras(lb, [key])
+                for p in lb.text_frame.paragraphs:
+                    for r in p.runs:
+                        r.font.size = Pt(lg["label_pt"])
+                lb.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
             # formula footnote
             fb = m["footnote_box"]
             tb = slide.shapes.add_textbox(Inches(fb["left"]), Inches(fb["top"]),
@@ -309,6 +363,19 @@ def build():
                 for p in sh.text_frame.paragraphs:
                     for r in p.runs:
                         r.font.size = Pt(11)   # brief: body text >= 11 pt
+            eg = s.get("entry_gates")
+            if eg:
+                ex, ey, ew_, eh_ = eg["box_in"]
+                tb = slide.shapes.add_textbox(Inches(ex), Inches(ey), Inches(ew_), Inches(eh_))
+                tb.name = "Entry gates"
+                tb._element.xpath("./p:nvSpPr/p:cNvPr")[0].set("id", str(eg["id"]))
+                tf = tb.text_frame
+                tf.word_wrap = True
+                set_p_text(tf.paragraphs[0]._p, eg["text"])
+                for r in tf.paragraphs[0].runs:
+                    r.font.size = Pt(eg["pt"])
+                    r.font.name = "Open Sans"
+                    r.font.color.rgb = RGBColor(0x40, 0x40, 0x40)
 
         elif derived == "org":
             set_shape_paras(find_shape(slide, s["title_shape"]), [s["title"]])

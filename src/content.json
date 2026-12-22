@@ -309,8 +309,8 @@
     },
     "feasibility_formula": "mean(Cost, Complexity, Data adequacy)",
     "benefit_formula": "mean(Magnitude of benefit, Strategic alignment)",
-    "size_rule": "value capture certainty: 4-5 High, 3 Medium, 1-2 Low",
-    "footnote_text": "Feasibility (x) = mean(Cost, Complexity, Data adequacy); Benefit (y) = mean(Magnitude of benefit, Strategic alignment). Bubble size = value capture certainty (4-5 High, 3 Medium, 1-2 Low). All scores 1-5, 5 favorable.",
+    "size_rule": "value capture certainty score 1-5: one distinct bubble size per score, larger = more certain (5 = 0.45 in ... 1 = 0.13 in)",
+    "footnote_text": "Feasibility (x) = mean(Cost, Complexity, Data adequacy); Benefit (y) = mean(Magnitude of benefit, Strategic alignment). Bubble size = value capture certainty score: one distinct size per score, 1-5, larger = more certain. All scores 1-5, 5 favorable.",
     "footnote_box": {
       "left": 0.07,
       "top": 0.55,
@@ -325,17 +325,89 @@
       "P4": 151
     },
     "bubble_size_in": {
-      "High": [
-        0.45,
-        0.43
+      "1": [
+        0.13,
+        0.12
       ],
-      "Medium": [
-        0.27,
+      "2": [
+        0.2,
+        0.19
+      ],
+      "3": [
+        0.28,
         0.27
       ],
-      "Low": [
-        0.18,
-        0.17
+      "4": [
+        0.37,
+        0.35
+      ],
+      "5": [
+        0.45,
+        0.43
+      ]
+    },
+    "legend": {
+      "group_id": 141,
+      "group_box_in": [
+        7.98,
+        2.45,
+        1.97,
+        2.95
+      ],
+      "heading_id": 144,
+      "heading_text": "Value Capture Certainty",
+      "heading_box_in": [
+        8.02,
+        2.5,
+        1.9,
+        0.3
+      ],
+      "center_x_in": 8.42,
+      "label_x_in": 8.82,
+      "label_w_in": 1.0,
+      "label_h_in": 0.3,
+      "label_pt": 10,
+      "rows": [
+        {
+          "score": "5",
+          "y_in": 3.15,
+          "circle_id": 143,
+          "label_id": 147
+        },
+        {
+          "score": "4",
+          "y_in": 3.72,
+          "circle_id": 401,
+          "label_id": 146
+        },
+        {
+          "score": "3",
+          "y_in": 4.25,
+          "circle_id": 142,
+          "label_id": 145
+        },
+        {
+          "score": "2",
+          "y_in": 4.72,
+          "circle_id": 148,
+          "label_id": 403
+        },
+        {
+          "score": "1",
+          "y_in": 5.12,
+          "circle_id": 402,
+          "label_id": 404
+        }
+      ],
+      "clone_source_circle": 143,
+      "clone_source_label": 145,
+      "clone_circle_ids": [
+        401,
+        402
+      ],
+      "clone_label_ids": [
+        403,
+        404
       ]
     },
     "label_shapes": {
@@ -741,7 +813,7 @@
       "title": "Generative AI Opportunity Matrix",
       "derived": "matrix",
       "title_shape": 153,
-      "notes": "Read it as four different bets. P1 sits high-feasibility, mid-benefit: the quick win that builds the platform. P2 is balanced. P3 is the biggest prize at low feasibility - that is exactly why it is third, not first. P4 is low on both, so it is last. Bubble size is value-capture certainty."
+      "notes": "Read it as four different bets. P1 sits high-feasibility, mid-benefit: the quick win that builds the platform. P2 is balanced. P3 is the biggest prize at low feasibility - that is exactly why it is third, not first. P4 is low on both, so it is last. Bubble size is the value-capture certainty score itself: one distinct size per score - 5 is largest, then 4, 3 and 2 - so each bubble matches the table's Value Capture Certainty column."
     },
     {
       "index": 12,
@@ -749,6 +821,17 @@
       "title": "Roadmap",
       "derived": "roadmap",
       "title_shape": 176,
+      "entry_gates": {
+        "id": 405,
+        "box_in": [
+          0.4,
+          4.96,
+          9.2,
+          0.55
+        ],
+        "pt": 11,
+        "text": "Entry gates: P2 starts after P1's day-100 go/no-go passes; P3 after P2's extraction accuracy and review workflow hold one quarter; P4 after P1 knowledge quality and P2 intake guardrails pass a red-team review."
+      },
       "notes": "SEQUENCING_NOTES_PLACEHOLDER"
     },
     {
